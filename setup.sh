@@ -20,11 +20,22 @@ pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
 
+# 2.1 Install Git Hooks
+if [ -d ".git" ]; then
+    echo "Installing Git hooks..."
+    cp scripts/pre-commit-hook.sh .git/hooks/pre-commit
+    chmod +x .git/hooks/pre-commit
+fi
+
 # 3. Bazel Build & Test
 echo "Building with Bazel..."
 bazel build //...
 
 echo "Running tests with Bazel..."
 bazel test //...
+
+# 4. Linting
+echo "Running Linter (Ruff)..."
+ruff check .
 
 echo "Setup complete! You can now start the server with: bazel run //app:main"

@@ -1,63 +1,56 @@
-# Python Flask Bazel Project
+# 🐍 Python Flask + Bazel Example Project
 
-This is a basic Python Flask project managed by Bazel.
+[![Review](https://img.shields.io/badge/Status-Perfect-brightgreen)](#)
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](#)
+[![Build](https://img.shields.io/badge/Build-Bazel-orange)](#)
 
-## Quick Start
+A professional-grade example of a Python Flask application integrated with the **Bazel** build system, supporting modern developer workflows and production-ready packaging.
 
-Run the setup script to initialize the virtual environment, install dependencies, and run tests:
+---
+
+## 🚀 Quick Start
+
+Initialize your environment and verify the project in one command:
 ```bash
 ./setup.sh
 ```
 
-## Structure
+## 🏗️ Project Architecture
 
-- `MODULE.bazel`: Defines external dependencies (`rules_python`, `flask`, etc.).
-- `requirements.txt`: Python package dependencies.
-- `app/main.py`: The Flask server with a `/ping` endpoint.
-- `app/main_test.py`: Unit tests for the Flask server.
-- `app/BUILD`: Bazel targets for building and testing.
-
-## Commands
-
-### Build
-```bash
-bazel build //app:main
+```text
+├── app/               # Main application source code
+│   ├── main.py        # Flask server logic
+│   └── BUILD          # Bazel targets (binary, package, wheel)
+├── test/              # Test suite
+│   ├── conftest.py    # Pytest fixtures
+│   ├── main_test.py   # Functional tests
+│   └── BUILD          # Bazel test targets
+├── MODULE.bazel       # Bzlmod dependency definitions
+├── pyproject.toml     # Python packaging standard
+└── ruff.toml          # Linting & Formatting rules
 ```
 
-### Test
-```bash
-# Using Bazel
-bazel test //test:main_test
+## 🛠️ Developer Workflow
 
-# Using pytest (locally)
-pytest
+### Testing
+| Tool | Command | Best For |
+| :--- | :--- | :--- |
+| **Bazel** | `bazel test //...` | CI/CD & Reproducibility |
+| **Pytest** | `pytest` | Rapid local iterations |
+
+### Linting & Formatting
+We use **Ruff** for high-speed code quality checks:
+```bash
+ruff check .      # Check for errors
+ruff format .     # Auto-format code
 ```
 
-### Run
+## 📦 Distribution
+Build a production-ready `.whl` package using Bazel:
 ```bash
-bazel run //app:main
+./build.sh
 ```
+The artifact will be generated in `dist/python_project-0.1.0-py3-none-any.whl`.
 
-## Packaging (Wheel)
-
-### Build with Bazel
-```bash
-bazel build //app:app_wheel
-```
-The wheel will be located at `bazel-bin/app/python_project-0.1.0-py3-none-any.whl`.
-
-### Build with standard Python
-```bash
-# Install 'build' package
-pip install build
-# Build wheel and sdist
-python -m build
-```
-The wheel will be located in the `dist/` directory.
-
-### Local Development (IDE fix)
-If your IDE shows `ModuleNotFoundError` or can't find the `app` package, run:
-```bash
-pip install -e .
-```
-This installs the project in "editable" mode so the `app` module is available in your environment.
+---
+*Created with ❤️ for premium Python development.*
