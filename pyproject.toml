@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-project"
+version = "0.1.0"
+dependencies = [
+    "flask>=3.0.0",
+]
+description = "A basic Python Flask project with Bazel"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.scripts]
+flask-app = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
